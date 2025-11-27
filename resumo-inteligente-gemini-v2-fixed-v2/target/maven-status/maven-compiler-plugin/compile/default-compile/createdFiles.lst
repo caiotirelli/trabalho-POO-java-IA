@@ -1,0 +1,7 @@
+com/example/resumo/repository/ResumoRepository.class
+com/example/resumo/controller/ResumoController.class
+com/example/resumo/config/GeminiAPI.class
+com/example/resumo/model/Resumo.class
+com/example/resumo/config/AIConfig.class
+com/example/resumo/service/ResumoService.class
+com/example/resumo/ResumoInteligenteApplication.class

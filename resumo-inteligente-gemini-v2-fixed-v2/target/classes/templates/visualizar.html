@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizar Resumo</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 th:text="${resumo.titulo}">Título do Resumo</h1>
+            <p class="subtitle">
+                Criado em: <span th:text="${#temporals.format(resumo.dataCriacao, 'dd/MM/yyyy HH:mm')}">Data</span>
+            </p>
+        </header>
+
+        <nav>
+            <a th:href="@{/}" class="btn btn-secondary">⬅️ Voltar</a>
+        </nav>
+
+        <section class="content-section">
+            <div class="content-box">
+                <h2>🤖 Resumo Gerado pela IA</h2>
+                <div class="resumo-content">
+                    <p th:text="${resumo.textoResumido}">Texto do resumo gerado pela IA</p>
+                </div>
+            </div>
+
+            <div class="content-box">
+                <h2>📄 Texto Original</h2>
+                <div class="original-content">
+                    <p th:text="${resumo.textoOriginal}">Texto original completo</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="stat-card">
+                <h3>Caracteres Originais</h3>
+                <p class="stat-number" th:text="${#strings.length(resumo.textoOriginal)}">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Caracteres no Resumo</h3>
+                <p class="stat-number" th:text="${#strings.length(resumo.textoResumido)}">0</p>
+            </div>
+            <div class="stat-card">
+                <h3>Taxa de Compressão</h3>
+                <p class="stat-number" 
+                   th:text="${#numbers.formatDecimal((#strings.length(resumo.textoResumido) * 100.0 / #strings.length(resumo.textoOriginal)), 1, 1)} + '%'">
+                   0%
+                </p>
+            </div>
+        </section>
+
+        <section class="actions-section">
+            <form th:action="@{/deletar/{id}(id=${resumo.id})}" method="post" style="display: inline;">
+                <button type="submit" class="btn btn-danger" 
+                        onclick="return confirm('Deseja realmente deletar este resumo?')">
+                    🗑️ Deletar Resumo
+                </button>
+            </form>
+        </section>
+
+        <footer>
+            <p>Sistema desenvolvido com Spring Boot + Spring AI + Thymeleaf</p>
+        </footer>
+    </div>
+</body>
+</html>

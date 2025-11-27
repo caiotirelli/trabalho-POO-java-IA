@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumo Inteligente - Home</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Resumo Inteligente</h1>
+            <p class="subtitle">Sistema de geração de resumos com IA Generativa</p>
+        </header>
+
+        <nav>
+            <a th:href="@{/novo}" class="btn btn-primary">➕ Criar Novo Resumo</a>
+        </nav>
+
+        <section class="search-section">
+            <form th:action="@{/buscar}" method="get">
+                <input type="text" name="titulo" placeholder="Buscar por título..." 
+                       th:value="${termoBusca}" class="search-input">
+                <button type="submit" class="btn btn-secondary">🔍 Buscar</button>
+            </form>
+        </section>
+
+        <section class="resumos-list">
+            <h2>Histórico de Resumos</h2>
+            
+            <div th:if="${resumos.isEmpty()}" class="empty-state">
+                <p>Nenhum resumo encontrado. Crie seu primeiro resumo!</p>
+            </div>
+
+            <div th:if="${!resumos.isEmpty()}">
+                <div class="resumo-card" th:each="resumo : ${resumos}">
+                    <div class="resumo-header">
+                        <h3 th:text="${resumo.titulo}">Título do Resumo</h3>
+                        <span class="data" th:text="${#temporals.format(resumo.dataCriacao, 'dd/MM/yyyy HH:mm')}">Data</span>
+                    </div>
+                    <div class="resumo-preview">
+                        <p th:text="${#strings.abbreviate(resumo.textoResumido, 200)}">Preview do resumo...</p>
+                    </div>
+                    <div class="resumo-actions">
+                        <a th:href="@{/visualizar/{id}(id=${resumo.id})}" class="btn btn-small">👁️ Ver Detalhes</a>
+                        <form th:action="@{/deletar/{id}(id=${resumo.id})}" method="post" style="display: inline;">
+                            <button type="submit" class="btn btn-small btn-danger" 
+                                    onclick="return confirm('Deseja realmente deletar este resumo?')">
+                                🗑️ Deletar
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>Sistema desenvolvido com Spring Boot + Spring AI + Thymeleaf</p>
+        </footer>
+    </div>
+</body>
+</html>

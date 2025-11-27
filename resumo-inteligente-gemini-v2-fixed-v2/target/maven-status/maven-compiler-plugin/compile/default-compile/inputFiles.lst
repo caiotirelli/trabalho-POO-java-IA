@@ -1,0 +1,7 @@
+/home/leonardos/Downloads/resumo-inteligente-gemini-v2-fixed-v2/src/main/java/com/example/resumo/ResumoInteligenteApplication.java
+/home/leonardos/Downloads/resumo-inteligente-gemini-v2-fixed-v2/src/main/java/com/example/resumo/config/GeminiAPI.java
+/home/leonardos/Downloads/resumo-inteligente-gemini-v2-fixed-v2/src/main/java/com/example/resumo/model/Resumo.java
+/home/leonardos/Downloads/resumo-inteligente-gemini-v2-fixed-v2/src/main/java/com/example/resumo/repository/ResumoRepository.java
+/home/leonardos/Downloads/resumo-inteligente-gemini-v2-fixed-v2/src/main/java/com/example/resumo/controller/ResumoController.java
+/home/leonardos/Downloads/resumo-inteligente-gemini-v2-fixed-v2/src/main/java/com/example/resumo/service/ResumoService.java
+/home/leonardos/Downloads/resumo-inteligente-gemini-v2-fixed-v2/src/main/java/com/example/resumo/config/AIConfig.java

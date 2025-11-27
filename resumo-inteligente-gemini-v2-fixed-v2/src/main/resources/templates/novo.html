@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar Novo Resumo</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Criar Novo Resumo</h1>
+            <p class="subtitle">Digite ou cole o texto que deseja resumir</p>
+        </header>
+
+        <nav>
+            <a th:href="@{/}" class="btn btn-secondary">⬅️ Voltar</a>
+        </nav>
+
+        <section class="form-section">
+            <div th:if="${erro}" class="alert alert-error">
+                <p th:text="${erro}">Mensagem de erro</p>
+            </div>
+
+            <form th:action="@{/gerar}" method="post">
+                <div class="form-group">
+                    <label for="titulo">Título do Resumo:</label>
+                    <input type="text" id="titulo" name="titulo" 
+                           placeholder="Ex: Artigo sobre Inteligência Artificial" 
+                           class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="textoOriginal">Texto Original:</label>
+                    <textarea id="textoOriginal" name="textoOriginal" 
+                              rows="15" 
+                              placeholder="Cole aqui o texto que deseja resumir..." 
+                              class="form-control" 
+                              required></textarea>
+                    <small class="form-hint">
+                        💡 Dica: Quanto mais detalhado o texto, melhor será o resumo gerado pela IA!
+                    </small>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-large">
+                        🤖 Gerar Resumo com IA
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="info-section">
+            <h3>ℹ️ Como funciona?</h3>
+            <ol>
+                <li>Digite um título para identificar seu resumo</li>
+                <li>Cole ou digite o texto que deseja resumir</li>
+                <li>Clique em "Gerar Resumo com IA"</li>
+                <li>A Inteligência Artificial irá processar o texto e criar um resumo conciso</li>
+                <li>O resumo será salvo automaticamente no banco de dados</li>
+            </ol>
+        </section>
+
+        <footer>
+            <p>Sistema desenvolvido com Spring Boot + Spring AI + Thymeleaf</p>
+        </footer>
+    </div>
+</body>
+</html>
